@@ -48,6 +48,13 @@ let filteredRestaurants = $derived(
 );
 
 let displayed = $derived(filteredRestaurants.slice(0, 100));
+
+let bigA = $derived(filteredRestaurants.filter((r) => r.grade === 'A').length);
+
+let bigB = $derived(filteredRestaurants.filter((r) => r.grade === 'B').length);
+
+let bigC = $derived(filteredRestaurants.filter((r) => r.grade === 'C').length);
+
 </script>
 
 <!-- This sets the page title in the browser tab -->
@@ -76,6 +83,30 @@ let displayed = $derived(filteredRestaurants.slice(0, 100));
 
   <!-- Article Body: The main story text with proper typography -->
   <ArticleBody>
+
+<div class="Bignumbercount">
+
+<div class="BignumberA">
+<p >Grade A restaurants: </p> 
+<div class="bignumber">
+<p> {bigA} </p>
+</div>
+</div>
+
+<div class="BignumberB">
+<p> Grade B restaurants: </p>
+<div class="bignumber">
+<p> {bigB}</p>
+</div>
+</div>
+
+<div class ="BignumberC">
+<p> Grade C restaurants:</p> 
+<div class="bignumber">
+<p> {bigC}</p>
+</div>
+</div>
+</div>
   <div class="filters">
   <label for="borough">Borough</label>
   <select id="borough" bind:value={selectedBorough}>
@@ -108,7 +139,8 @@ let displayed = $derived(filteredRestaurants.slice(0, 100));
     <input id="search" type="text" bind:value={searchQuery} placeholder="e.g. Pizza" />
   </div>
 </div>
-     <p class="count">Showing {displayed.length} of {filteredRestaurants.length} restaurants</p>
+    <p class="count">Showing {displayed.length} of {filteredRestaurants.length} restaurants</p>
+
 <RestaurantTable data={displayed} />
     <p>
       At the Craig Newmark Graduate School of Journalism at the City University of New York, change is in our DNA. That comes of being born in 2006, as the digital revolution was transforming our profession in ways none of us could have imagined.
@@ -205,4 +237,61 @@ let displayed = $derived(filteredRestaurants.slice(0, 100));
   border: 1px solid #ccc;
   border-radius: 3px;
 }
+.bignumber{
+  text-align: center;
+  font-size: 40px;
+}
+.BignumberA {
+  display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    flex: 1 1 0;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    background: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.BignumberB {
+  display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    flex: 1 1 0;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    background: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.BignumberC {
+  display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    flex: 1 1 0;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    background: #f8f8f8;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.Bignumbercount {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+
 </style>
