@@ -241,16 +241,25 @@ let bigC = $derived(filteredRestaurants.filter((r) => r.grade === 'C').length);
   text-align: center;
   font-size: 40px;
 }
+
+.BignumberA p,
+.BignumberB p,
+.BignumberC p,
+.bignumber p {
+  margin: 0;
+}
+
 .BignumberA {
   display: flex;
     flex-direction: column;
     justify-content: center;
     text-align: center;
     flex: 1 1 0;
-    gap: 1rem;
+    gap: 0.25rem;
     align-items: center;
     padding: 1rem;
-    background: #f8f8f8;
+    color: #e0e0e0;
+    background: #0033A1;
     border: 1px solid #e0e0e0;
     border-radius: 6px;
     margin-bottom: 1rem;
@@ -262,10 +271,11 @@ let bigC = $derived(filteredRestaurants.filter((r) => r.grade === 'C').length);
     justify-content: center;
     text-align: center;
     flex: 1 1 0;
-    gap: 1rem;
+    gap: 0.25rem;
     align-items: center;
     padding: 1rem;
-    background: #f8f8f8;
+    color: #e0e0e0;
+    background:  #0033A1;
     border: 1px solid #e0e0e0;
     border-radius: 6px;
     margin-bottom: 1rem;
@@ -277,10 +287,11 @@ let bigC = $derived(filteredRestaurants.filter((r) => r.grade === 'C').length);
     justify-content: center;
     text-align: center;
     flex: 1 1 0;
-    gap: 1rem;
+    gap: 0.25rem;
     align-items: center;
     padding: 1rem;
-    background: #f8f8f8;
+    color: #e0e0e0;
+    background:  #0033A1;
     border: 1px solid #e0e0e0;
     border-radius: 6px;
     margin-bottom: 1rem;
